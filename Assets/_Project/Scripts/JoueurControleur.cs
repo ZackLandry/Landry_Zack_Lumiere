@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
+// Source : https://docs.unity3d.com/6000.3/Documentation/Manual/class-CharacterController.html
 [RequireComponent(typeof(CharacterController))]
 public class JoueurControleur : MonoBehaviour
 {
@@ -16,6 +16,8 @@ public class JoueurControleur : MonoBehaviour
     [Header("Caméra")]
     [SerializeField] private Transform pivotCamera;
     [SerializeField] private float sensibiliteSouris = 0.12f;
+    [SerializeField] private float anglePitchMin = -35f;
+    [SerializeField] private float anglePitchMax = 60f;
 
     [Header("Physique")]
     [SerializeField] private float forcePoussee = 60f;
@@ -66,7 +68,7 @@ public class JoueurControleur : MonoBehaviour
         Vector2 regard = actionRegard.ReadValue<Vector2>();
         yaw += regard.x * sensibiliteSouris;
         pitch -= regard.y * sensibiliteSouris;
-        pitch = Mathf.Clamp(pitch, -35f, 60f);
+        pitch = Mathf.Clamp(pitch, anglePitchMin, anglePitchMax);
         pivotCamera.rotation = Quaternion.Euler(pitch, yaw, 0f);
 
     
@@ -83,7 +85,6 @@ public class JoueurControleur : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, rotationVoulue, vitesseRotation * Time.deltaTime);
         }
 
-        // Gravité
         if (controleur.isGrounded && vitesseVerticale < 0f) vitesseVerticale = -2f;
         vitesseVerticale += gravite * Time.deltaTime;
 

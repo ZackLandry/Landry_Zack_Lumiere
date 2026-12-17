@@ -18,6 +18,7 @@ public class LampeTorche : MonoBehaviour
     [Header("Lumière")]
     [SerializeField] private float intensiteNormale = 120f;
     [SerializeField] private float intensiteFaible = 40f;
+    [SerializeField] private float seuilBatterieFaible = 0.2f;
 
     private InputAction actionBascule;
     private float batterie;
@@ -62,7 +63,7 @@ public class LampeTorche : MonoBehaviour
         }
 
         lumiere.enabled = allumee;
-        if (batterie < batterieMax * 0.2f) lumiere.intensity = intensiteFaible;
+        if (batterie < batterieMax * seuilBatterieFaible) lumiere.intensity = intensiteFaible;
         else lumiere.intensity = intensiteNormale;
     }
 

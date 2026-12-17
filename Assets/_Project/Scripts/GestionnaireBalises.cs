@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GestionnaireBalises : MonoBehaviour
@@ -12,15 +11,14 @@ public class GestionnaireBalises : MonoBehaviour
     [SerializeField] private float delaiAvantFin = 2.5f;
 
     [Header("Références")]
-    [SerializeField] private HudJeu hud;
     [SerializeField] private JoueurControleur joueur;
     [SerializeField] private LampeTorche lampe;
     [SerializeField] private GameObject[] objetsActivesALaVictoire;
 
-    [Header("Textes")]
-    [SerializeField] private string messageVictoire = "La lumière est revenue.\n\nAppuie sur R pour recommencer";
+    [Header("Scène de fin")]
+    [SerializeField] private string nomSceneFin = "Ecran_Fin";
 
-    private int indexCourant = -1;   
+    private int indexCourant = -1;
     private float minuteur;
     private bool enAttente = true;
     private bool victoire = false;
@@ -51,7 +49,6 @@ public class GestionnaireBalises : MonoBehaviour
             return;
         }
 
-
         if (balises[indexCourant].EstTerminee())
         {
             if (indexCourant + 1 < balises.Length)
@@ -79,13 +76,7 @@ public class GestionnaireBalises : MonoBehaviour
         {
             finAffichee = true;
             joueur.DefinirControlesActifs(false);
-            hud.AfficherFin(messageVictoire);
-        }
-
-
-        if (finAffichee && Keyboard.current.rKey.wasPressedThisFrame)
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(nomSceneFin);
         }
     }
 }

@@ -6,6 +6,7 @@ public class PileRamassable : MonoBehaviour
     [SerializeField] private float charge = 35f;
     [SerializeField] private Transform visuel;
     [SerializeField] private float vitesseRotation = 70f;
+    [SerializeField] private float dureeEffet = 3f;
 
     [Header("Références et effets")]
     [SerializeField] private ParticleSystem effetRamassage;
@@ -28,7 +29,7 @@ public class PileRamassable : MonoBehaviour
     
         effetRamassage.transform.SetParent(null);
         effetRamassage.Play();
-        Destroy(effetRamassage.gameObject, 3f);
+        Destroy(effetRamassage.gameObject, dureeEffet);
 
         Destroy(gameObject);
     }
